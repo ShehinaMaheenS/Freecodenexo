@@ -5,7 +5,7 @@ import { submitTypes } from '../../../shared/config/challenge-types';
 import { type ChallengeNode } from '../../../client/src/redux/prop-types';
 import { SuperBlocks } from '../../../shared/config/curriculum';
 import type { Chapter } from '../../../shared/config/chapters';
-import { getSuperblockStructure } from '../../../curriculum/build-curriculum';
+import { getSuperblockStructure } from '../../../curriculum/file-handler';
 
 export type CurriculumIntros =
   | BlockBasedCurriculumIntros
