@@ -1,16 +1,19 @@
-const path = require('path');
-const {
+import { resolve } from 'path';
+
+import { config } from 'dotenv';
+
+import {
   generateSuperBlockList,
   SuperBlocks
-} = require('../shared/config/curriculum');
+} from '../shared/config/curriculum';
 
-require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+config({ path: resolve(__dirname, '../.env') });
 
-const { availableLangs } = require('../shared/config/i18n');
+import { availableLangs } from '../shared/config/i18n';
 const curriculumLangs = availableLangs.curriculum;
 
 // checks that the CURRICULUM_LOCALE exists and is an available language
-exports.testedLang = function testedLang() {
+export function testedLang() {
   if (process.env.CURRICULUM_LOCALE) {
     if (curriculumLangs.includes(process.env.CURRICULUM_LOCALE)) {
       return process.env.CURRICULUM_LOCALE;
@@ -21,9 +24,9 @@ exports.testedLang = function testedLang() {
   } else {
     throw Error('LOCALE must be set for testing');
   }
-};
+}
 
-function createSuperOrder(superBlocks) {
+export function createSuperOrder(superBlocks) {
   if (!Array.isArray(superBlocks)) {
     throw Error(`superBlocks must be an Array`);
   }
@@ -48,7 +51,7 @@ const flatSuperBlockMap = generateSuperBlockList({
 const superOrder = createSuperOrder(flatSuperBlockMap);
 
 // gets the superOrder of a superBlock from the object created above
-function getSuperOrder(superblock) {
+export function getSuperOrder(superblock) {
   if (typeof superblock !== 'string')
     throw Error(`superblock ${JSON.stringify(superblock)} must be a string`);
   const order = superOrder[superblock];
@@ -66,7 +69,7 @@ function getSuperOrder(superblock) {
  * @param {string} [options.block] - The dashedName of the block to filter for (in kebab case).
  * @returns {Array<Object>} Filtered array of superblocks containing only the specified block, or the original array if block is not provided.
  */
-function filterByBlock(superblocks, { block } = {}) {
+export function filterByBlock(superblocks, { block } = {}) {
   if (!block) return superblocks;
 
   return superblocks
@@ -86,7 +89,7 @@ function filterByBlock(superblocks, { block } = {}) {
  * @param {string} [options.superBlock] - The name of the superblock to filter for.
  * @returns {Array<Object>} Filtered array of superblocks containing only the specified superblock, or the original array if superBlock is not provided.
  */
-function filterBySuperblock(superblocks, { superBlock } = {}) {
+export function filterBySuperblock(superblocks, { superBlock } = {}) {
   if (!superBlock) return superblocks;
   return superblocks.filter(({ name }) => name === superBlock);
 }
@@ -98,7 +101,7 @@ function filterBySuperblock(superblocks, { superBlock } = {}) {
  * @param {string} [options.challengeId] - The specific challenge id to filter for
  * @returns {Array<Object>} Filtered superblocks containing only the matching challenge
  */
-function filterByChallengeId(superblocks, { challengeId } = {}) {
+export function filterByChallengeId(superblocks, { challengeId } = {}) {
   if (!challengeId) {
     return superblocks;
   }
@@ -134,15 +137,8 @@ function filterByChallengeId(superblocks, { challengeId } = {}) {
 const createFilterPipeline = filterFunctions => (data, filters) =>
   filterFunctions.reduce((acc, filterFn) => filterFn(acc, filters), data);
 
-const applyFilters = createFilterPipeline([
+export const applyFilters = createFilterPipeline([
   filterBySuperblock,
   filterByBlock,
   filterByChallengeId
 ]);
-
-exports.filterByBlock = filterByBlock;
-exports.filterBySuperblock = filterBySuperblock;
-exports.filterByChallengeId = filterByChallengeId;
-exports.createSuperOrder = createSuperOrder;
-exports.getSuperOrder = getSuperOrder;
-exports.applyFilters = applyFilters;
