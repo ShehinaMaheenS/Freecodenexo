@@ -4859,6 +4859,10 @@
       "exam-certified-full-stack-developer": {
         "title": "Certified Full Stack Developer Exam",
         "intro": ["Pass this exam to become a Certified Full Stack Developer."]
+      },
+      "build-a-digital-pet-game": {
+        "title": "Build a Digital Pet Game",
+        "intro": ["Build a Digital Pet Game", ""]
       }
     }
   },
