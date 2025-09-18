@@ -4859,6 +4859,10 @@
       "exam-certified-full-stack-developer": {
         "title": "Certified Full Stack Developer Exam",
         "intro": ["Pass this exam to become a Certified Full Stack Developer."]
+      },
+      "learn-typeguards-by-building-a-fortune-telling-app": {
+        "title": "Learn Typeguards by Building a Fortune Telling App",
+        "intro": ["Learn Typeguards by Building a Fortune Telling App", ""]
       }
     }
   },
